@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: nft-access-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    healthCheckPath: "/healthz"
+    envVars:
+      - key: CHAIN_ID
+        value: 73e4385a2708e6d7048834fbc1079f2fabb17b3c125b146af438971e90716c4d
+      - key: CHAIN_URL
+        value: https://jungle4.greymass.com
+      - key: NFT_COLLECTION
+        value: cerimoniau25
+      - key: ATOMICASSETS_CONTRACT
+        value: atomicassets
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "http://localhost:5173,https://tuo-frontend.onrender.com"
+      - key: NONCE_TTL_SECONDS
+        value: "300"
